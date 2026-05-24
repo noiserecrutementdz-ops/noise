@@ -1,0 +1,2008 @@
+:root {
+
+  --bg: rgb(63, 43, 58);
+
+  --bg2: rgb(88, 62, 80);
+
+  --text: rgb(255,255,255);
+
+  --card: rgba(255,255,255,0.06);
+
+  --accent-pink: rgb(193, 71, 118);
+
+  --accent-orange: rgb(219, 118, 30);
+
+  --accent-gold: rgb(235, 181, 65);
+
+}
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+body {
+
+  font-family: "Space Grotesk", sans-serif;
+
+  color: white;
+
+  background:
+  linear-gradient(
+    rgba(16, 8, 30, 0.45),
+    rgba(16, 8, 30, 0.55)
+  ),
+
+  url("bg.png");
+
+  background-size: 100% 100%;
+  
+  background-position: center;
+
+  background-repeat: no-repeat;
+
+  background-color: #170b2a;
+
+  background-attachment: fixed;
+
+  min-height: 220vh;
+
+  overflow-x: hidden;
+
+  position: relative;
+
+}
+
+/* ATMOSPHERIC OVERLAY */
+body::before {
+
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  background:
+
+  radial-gradient(
+    circle at top left,
+    rgba(255,0,140,0.22),
+    transparent 30%
+  ),
+
+  radial-gradient(
+    circle at bottom right,
+    rgba(255,145,0,0.18),
+    transparent 35%
+  ),
+
+  radial-gradient(
+    circle at center,
+    rgba(130,50,255,0.14),
+    transparent 40%
+  );
+
+  pointer-events: none;
+
+  z-index: -1;
+
+}
+
+/* NAV */
+.nav {
+
+  position: absolute;
+
+  top: 0;
+
+  width: 100%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 30px 60px;
+
+  z-index: 10;
+
+}
+
+.logo {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 42px;
+
+  letter-spacing: 4px;
+
+}
+
+.nav-links a {
+
+  text-decoration: none;
+
+  color: white;
+
+  margin-left: 30px;
+
+  opacity: 0.75;
+
+  transition: 0.3s;
+
+}
+
+.nav-links a:hover {
+
+  opacity: 1;
+
+}
+
+/* HERO */
+.hero {
+
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  padding: 0 80px;
+
+  .hero {
+
+  min-height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  padding: 120px 20px;
+
+  position: relative;
+
+  background: transparent;
+
+}
+
+
+}
+.hero-content {
+
+  max-width: 760px;
+
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  position: relative;
+
+  z-index: 2;
+
+}
+
+/* HERO LIGHT */
+.hero-content::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 500px;
+
+  height: 500px;
+
+  border-radius: 50%;
+
+  background:
+  radial-gradient(
+    circle,
+    rgba(255,0,140,0.18),
+    transparent 70%
+  );
+
+  top: -120px;
+
+  z-index: -1;
+
+  filter: blur(40px);
+
+}
+
+.hero h1 {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 120px;
+
+  line-height: 0.9;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 30px;
+
+}
+
+.hero p {
+
+  font-size: 18px;
+
+  line-height: 1.9;
+
+  opacity: 0.85;
+
+  max-width: 600px;
+
+  margin-bottom: 40px;
+
+  text-align: center;
+
+}
+
+/* SEARCH */
+.search-container {
+
+  width: 100%;
+
+  max-width: 700px;
+
+  display: flex;
+
+  align-items: center;
+
+  background: rgba(255,255,255,0.08);
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  border-radius: 18px;
+
+  padding: 10px;
+
+  backdrop-filter: blur(12px);
+
+}
+
+.search-container input {
+
+  flex: 1;
+
+  background: transparent;
+
+  border: none;
+
+  outline: none;
+
+  color: white;
+
+  font-size: 16px;
+
+  padding: 15px;
+
+  font-family: "Space Grotesk", sans-serif;
+
+}
+
+.search-container input::placeholder {
+
+  color: rgba(255,255,255,0.5);
+
+}
+
+.search-container button {
+
+  border: none;
+
+  background: var(--accent-pink);
+
+  color: white;
+
+  padding: 15px 26px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-weight: 700;
+
+  transition: 0.3s;
+
+}
+
+.search-container button:hover {
+
+  background: var(--accent-orange);
+
+}
+
+
+/* FILTERS */
+.filters {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 16px;
+
+  flex-wrap: wrap;
+
+  margin-top: 35px;
+
+}
+
+.filters span {
+
+  background: rgba(20,20,35,0.45);
+
+  border:
+  1px solid rgba(255,255,255,0.10);
+
+  color: white;
+
+  padding: 14px 22px;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(10px);
+
+  transition: 0.3s;
+
+}
+
+.filters span:hover {
+
+  transform: translateY(-4px);
+
+  border-color:
+  rgba(255,255,255,0.25);
+
+  background:
+  rgba(255,255,255,0.08);
+
+}
+
+
+
+
+/* SECTIONS */
+.section {
+
+  padding: 140px 30px;
+
+  position: relative;
+
+}
+
+.section-title {
+
+  margin-bottom: 60px;
+
+}
+.section-title h2 {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 78px;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 15px;
+
+  text-shadow:
+  0 0 20px rgba(255,255,255,0.10);
+
+}
+.section-title p {
+
+  opacity: 0.72;
+
+  font-size: 16px;
+
+  line-height: 1.8;
+
+}
+
+/* CARDS */
+.cards {
+
+  display: flex;
+
+  gap: 30px;
+
+  flex-wrap: wrap;
+
+}
+
+.talent-card {
+
+  flex: 1 1 320px;
+
+  max-width: 380px;
+
+  background: rgba(255,255,255,0.05);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  border-radius: 30px;
+
+  overflow: hidden;
+
+  backdrop-filter: blur(14px);
+
+  transition: 0.4s;
+
+  position: relative;
+
+}
+
+.talent-card:hover {
+
+  transform: translateY(-10px);
+
+  border-color: var(--accent-pink);
+
+}
+
+.talent-card img {
+
+  width: 100%;
+
+  height: 240px;
+
+  object-fit: cover;
+
+}
+
+.talent-card h3 {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 38px;
+
+  padding: 20px 20px 10px;
+
+}
+
+.talent-card p {
+
+  padding: 0 20px;
+
+  line-height: 1.8;
+
+  opacity: 0.8;
+
+}
+
+.tags {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  padding: 20px;
+
+}
+
+.tags span {
+
+  background: rgba(255,255,255,0.08);
+
+  padding: 8px 14px;
+
+  border-radius: 30px;
+
+  font-size: 12px;
+
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+
+  .hero {
+
+    padding: 140px 30px 80px;
+
+  }
+
+  .hero h1 {
+
+    font-size: 80px;
+
+  }
+
+  .section {
+
+    padding: 80px 30px;
+
+  }
+
+  .cards {
+
+    justify-content: center;
+
+  }
+
+  .search-container {
+
+    flex-direction: column;
+
+    gap: 10px;
+
+  }
+
+  .search-container button {
+
+    width: 100%;
+
+  }
+.activity-track {
+
+  gap: 50px;
+
+}
+
+.activity-track span {
+
+  font-size: 11px;
+
+}
+
+}
+
+/* FLOATING BLURS */
+.blur {
+
+  position: fixed;
+
+  border-radius: 50%;
+
+  filter: blur(120px);
+
+  z-index: -1;
+
+  opacity: 0.35;
+
+  animation: float 10s ease-in-out infinite;
+
+}
+
+.blur1 {
+
+  width: 300px;
+  height: 300px;
+
+  background: var(--accent-pink);
+
+  top: 10%;
+  left: -80px;
+
+}
+
+.blur2 {
+
+  width: 350px;
+  height: 350px;
+
+  background: var(--accent-orange);
+
+  bottom: -120px;
+  right: -100px;
+
+  animation-delay: 2s;
+
+}
+
+.blur3 {
+
+  width: 250px;
+  height: 250px;
+
+  background: var(--accent-gold);
+
+  top: 40%;
+  right: 30%;
+
+  opacity: 0.15;
+
+  animation-delay: 4s;
+
+}
+
+@keyframes float {
+
+  0% {
+
+    transform:
+    translateY(0px)
+    translateX(0px);
+
+  }
+
+  50% {
+
+    transform:
+    translateY(-30px)
+    translateX(20px);
+
+  }
+
+  100% {
+
+    transform:
+    translateY(0px)
+    translateX(0px);
+
+  }
+
+}
+/* STATS */
+.stats {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 120px;
+
+  flex-wrap: wrap;
+
+  padding: 140px 20px 120px;
+
+  position: relative;
+
+  background: transparent;
+
+}
+.stat {
+
+  text-align: center;
+
+}
+.stat h2 {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 110px;
+
+  color: white;
+
+  letter-spacing: 2px;
+
+  text-shadow:
+  0 0 20px rgba(255,255,255,0.15);
+
+}
+
+.stat p {
+
+  opacity: 0.7;
+
+  margin-top: 5px;
+
+  letter-spacing: 1px;
+
+}
+/* COMPANIES */
+.companies-section {
+
+  padding: 20px 80px 100px;
+
+  text-align: center;
+
+}
+
+.companies-title {
+
+  opacity: 0.5;
+
+  letter-spacing: 3px;
+
+  font-size: 13px;
+
+  margin-bottom: 40px;
+
+}
+
+.companies {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 70px;
+
+  flex-wrap: wrap;
+
+  margin-top: 70px;
+
+  position: relative;
+
+}
+.companies span {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 38px;
+
+  opacity: 0.35;
+
+  letter-spacing: 2px;
+
+  transition: 0.3s;
+
+}
+
+.companies span:hover {
+
+  opacity: 1;
+
+  color: var(--accent-gold);
+
+}
+
+
+/* COMPANY LINKS */
+.companies a {
+
+  text-decoration: none;
+
+  color: rgba(255,255,255,0.82);
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 42px;
+
+  letter-spacing: 2px;
+
+  padding: 18px 28px;
+
+  border-radius: 999px;
+
+  background: rgba(20,20,35,0.34);
+
+  border:
+  1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(12px);
+
+  transition: 0.35s;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.16);
+
+}
+
+.companies a:hover {
+
+  transform: translateY(-6px);
+
+  color: white;
+
+  border-color:
+  rgba(255,255,255,0.20);
+
+  background:
+  rgba(255,255,255,0.08);
+
+  box-shadow:
+  0 18px 50px rgba(0,0,0,0.25);
+
+}
+
+
+
+/* JOBS PAGE */
+.jobs-page {
+
+  min-height: 100vh;
+
+  padding: 140px 80px;
+
+}
+
+.jobs-title {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 100px;
+
+  margin-bottom: 50px;
+
+}
+
+.job-list {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 25px;
+
+}.job-card {
+
+  background: rgba(20,20,35,0.42);
+
+  border:
+  1px solid rgba(255,255,255,0.08);
+
+  border-radius: 28px;
+
+  padding: 35px;
+
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+  0 10px 40px rgba(0,0,0,0.20);
+
+  transition: 0.3s;
+
+  position: relative;
+
+  overflow: hidden;
+
+}
+
+.job-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background:
+  linear-gradient(
+    90deg,
+    var(--accent-pink),
+    var(--accent-orange)
+  );
+
+}
+
+.job-card:hover {
+
+  transform: translateY(-8px);
+
+  border-color: var(--accent-pink);
+
+}
+
+.job-card h2 {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 48px;
+
+  margin-bottom: 10px;
+
+  letter-spacing: 1px;
+
+}
+
+.job-card p {
+
+  opacity: 0.7;
+
+  margin-bottom: 20px;
+
+  font-size: 15px;
+
+}
+
+.job-card span {
+
+  display: block;
+
+  opacity: 0.85;
+
+  line-height: 1.8;
+
+  margin-bottom: 25px;
+
+}
+
+.job-card:hover {
+
+  transform: translateY(-5px);
+
+  border-color: var(--accent-pink);
+
+}
+
+.job-card h2 {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 42px;
+
+  margin-bottom: 10px;
+
+}
+
+.job-card p {
+
+  opacity: 0.7;
+
+  margin-bottom: 15px;
+
+}
+
+.job-card span {
+
+  opacity: 0.85;
+
+}
+
+.back-btn {
+
+  display: inline-block;
+
+  margin-bottom: 40px;
+
+  color: var(--accent-gold);
+
+  text-decoration: none;
+
+}
+/* COMPANY LINKS */
+.companies a {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 38px;
+
+  opacity: 0.35;
+
+  letter-spacing: 2px;
+
+  transition: 0.3s;
+
+  color: white;
+
+  text-decoration: none;
+
+}
+
+.companies a:hover {
+
+  opacity: 1;
+
+  color: var(--accent-gold);
+
+}
+
+/* JOBS PAGE */
+.jobs-page {
+
+  min-height: 100vh;
+
+  padding: 140px 80px;
+
+}
+
+.jobs-title {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 100px;
+
+  margin-bottom: 50px;
+
+}
+
+.job-list {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 25px;
+
+}
+
+.job-card {
+
+  background: rgba(255,255,255,0.06);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  border-radius: 24px;
+
+  padding: 30px;
+
+  backdrop-filter: blur(12px);
+
+  transition: 0.3s;
+
+}
+
+.job-card:hover {
+
+  transform: translateY(-5px);
+
+  border-color: var(--accent-pink);
+
+}
+
+.job-card h2 {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 42px;
+
+  margin-bottom: 10px;
+
+}
+
+.job-card p {
+
+  opacity: 0.7;
+
+  margin-bottom: 15px;
+
+}
+
+.job-card span {
+
+  display: block;
+
+  opacity: 0.85;
+
+  margin-bottom: 25px;
+
+}
+
+.back-btn {
+
+  display: inline-block;
+
+  margin-bottom: 40px;
+
+  color: var(--accent-gold);
+
+  text-decoration: none;
+
+}
+
+/* APPLY BUTTON */
+.apply-btn {
+
+  display: inline-block;
+
+  text-decoration: none;
+
+  background: var(--accent-pink);
+
+  color: white;
+
+  padding: 14px 22px;
+
+  border-radius: 12px;
+
+  font-weight: 700;
+
+  transition: 0.3s;
+
+}
+
+.apply-btn:hover {
+
+  background: var(--accent-orange);
+
+}
+/* FOOTER */
+.footer {
+
+  margin-top: 120px;
+
+  padding: 80px 30px;
+
+  text-align: center;
+
+  border-top:
+  1px solid rgba(255,255,255,0.08);
+
+}
+
+.footer-logo {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 60px;
+
+  letter-spacing: 4px;
+
+  margin-bottom: 15px;
+
+}
+
+.footer p {
+
+  opacity: 0.6;
+
+  margin-bottom: 30px;
+
+}
+
+.footer-links {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 30px;
+
+  flex-wrap: wrap;
+
+}
+
+.footer-links a {
+
+  text-decoration: none;
+
+  color: white;
+
+  opacity: 0.6;
+
+  transition: 0.3s;
+
+}
+
+.footer-links a:hover {
+
+  opacity: 1;
+
+  color: var(--accent-gold);
+
+}
+/* JOB TAGS */
+.job-tags {
+
+  display: flex;
+
+  gap: 12px;
+
+  flex-wrap: wrap;
+
+  margin-bottom: 22px;
+
+}
+
+.job-tags span {
+
+  background: rgba(255,255,255,0.08);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  padding: 10px 16px;
+
+  border-radius: 30px;
+
+  font-size: 13px;
+
+  opacity: 0.85;
+
+}
+/* MOBILE */
+@media (max-width: 768px) {
+.company-tags {
+
+  gap: 10px;
+
+}
+.company-tags span {
+
+  background: rgba(20,20,40,0.45);
+
+  border:
+  1px solid rgba(255,255,255,0.12);
+
+  padding: 14px 22px;
+
+  border-radius: 999px;
+
+  font-size: 14px;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow:
+  0 0 20px rgba(255,0,140,0.10);
+
+}
+
+.companies-subtext {
+
+  font-size: 14px;
+
+  padding: 0 10px;
+
+}
+.live-tags {
+
+  gap: 10px;
+
+}
+
+.live-tags span {
+
+  font-size: 12px;
+
+  padding: 10px 14px;
+
+}
+  .nav {
+
+    padding: 25px 20px;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+  }
+
+  .nav-links {
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+  }
+
+  .hero {
+
+    padding: 140px 20px 80px;
+
+  }
+
+  .hero h1 {
+
+    font-size: 90px;
+
+    line-height: 0.9;
+
+  }
+
+  .hero p {
+
+    font-size: 16px;
+
+  }
+
+  .search-bar {
+
+  width: 900px;
+
+  max-width: 95%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-top: 45px;
+
+  padding: 18px;
+
+  border-radius: 30px;
+
+  background: rgba(15,15,25,0.45);
+
+  border: 1px solid rgba(255,255,255,0.10);
+
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+  0 10px 40px rgba(0,0,0,0.22);
+
+}
+  .search-bar input {
+
+    width: 100%;
+
+  }
+
+  .search-btn {
+
+    width: 100%;
+
+  }   
+   
+   .filters {
+
+  justify-content: center;
+
+  gap: 10px;
+
+}
+
+.filters span {
+
+  padding: 10px 16px;
+
+  font-size: 11px;
+
+}
+
+    .stats {
+
+    gap: 40px;
+
+    padding: 40px 20px 80px;
+
+  }
+.stat h2 {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 110px;
+
+  color: white;
+
+  text-shadow:
+  0 0 30px rgba(255,255,255,0.25);
+
+}
+.stat::after {
+
+  content: "";
+
+  display: block;
+
+  width: 60px;
+
+  height: 4px;
+
+  margin: 20px auto 0;
+
+  border-radius: 999px;
+
+  background:
+  linear-gradient(
+    90deg,
+    #ff2d95,
+    #ff9a1f
+  );
+
+}
+
+    .companies {
+
+    gap: 25px;
+
+  }
+
+  .companies a {
+
+    font-size: 28px;
+
+  }
+
+  .section {
+
+    padding: 80px 20px;
+
+  }
+
+  .cards {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .jobs-page {
+
+    padding: 120px 20px;
+
+  }
+
+  .jobs-title {
+
+    font-size: 70px;
+
+  }
+
+  .job-card h2 {
+
+    font-size: 36px;
+
+  }
+
+  .footer {
+
+    padding: 60px 20px;
+
+  }
+
+}
+/* LIVE TAGS */
+.live-tags {
+
+  margin-top: 50px;
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 16px;
+
+  flex-wrap: wrap;
+
+}
+
+.live-tags span {
+
+  background: rgba(255,255,255,0.06);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  padding: 14px 20px;
+
+  border-radius: 999px;
+
+  backdrop-filter: blur(10px);
+
+  font-size: 14px;
+
+  letter-spacing: 0.5px;
+
+  transition: 0.3s;
+
+}
+
+.live-tags span:hover {
+
+  transform: translateY(-4px);
+
+  background: rgba(255,255,255,0.12);
+
+  border-color: var(--accent-pink);
+
+}
+/* COMPANIES EXTRA */
+.companies-line {
+
+  width: 120px;
+
+  height: 3px;
+
+  border-radius: 999px;
+
+  background:
+  linear-gradient(
+    90deg,
+    var(--accent-pink),
+    var(--accent-orange)
+  );
+
+  margin: 25px auto;
+
+}
+
+.companies-subtext {
+
+  max-width: 700px;
+
+  margin: auto;
+
+  opacity: 0.65;
+
+  line-height: 1.8;
+
+  font-size: 15px;
+
+  margin-bottom: 55px;
+
+}
+
+.company-tags {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 14px;
+
+  flex-wrap: wrap;
+
+  margin-top: 60px;
+
+}
+
+.company-tags span {
+
+  background: rgba(255,255,255,0.05);
+
+  border:
+  1px solid rgba(255,255,255,0.08);
+
+  padding: 14px 20px;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+
+  opacity: 0.75;
+
+  transition: 0.3s;
+
+  backdrop-filter: blur(10px);
+
+}
+
+.company-tags span:hover {
+
+  transform: translateY(-4px);
+
+  border-color: var(--accent-gold);
+
+  opacity: 1;
+
+}
+
+/* GLASS HOVER */
+.job-card:hover,
+.talent-card:hover {
+
+  transform: translateY(-10px);
+
+  border-color:
+  rgba(255,255,255,0.18);
+
+  box-shadow:
+  0 20px 60px rgba(0,0,0,0.28);
+
+}
+/* SECTION DIVIDER */
+.section::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 180px;
+
+  height: 2px;
+
+  border-radius: 999px;
+
+  background:
+  linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.35),
+    transparent
+  );
+
+}
+/* SMOOTH SCROLL */
+html {
+
+  scroll-behavior: smooth;
+
+}
+
+/* FLOATING EFFECT */
+.live-tags span,
+.company-tags span,
+.job-card,
+.talent-card {
+
+  animation: floaty 6s ease-in-out infinite;
+
+}
+
+@keyframes floaty {
+
+  0% {
+
+    transform: translateY(0px);
+
+  }
+
+  50% {
+
+    transform: translateY(-6px);
+
+  }
+
+  100% {
+
+    transform: translateY(0px);
+
+  }
+
+}
+
+/* HERO FADE */
+.hero {
+
+  animation: heroFade 1.2s ease;
+
+}
+
+@keyframes heroFade {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(40px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+/* GLOW PULSE */
+.search-bar {
+
+  animation: glowPulse 4s ease-in-out infinite;
+
+}
+
+@keyframes glowPulse {
+
+  0% {
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.22);
+
+  }
+
+  50% {
+
+    box-shadow:
+    0 10px 55px rgba(255,0,140,0.16);
+
+  }
+
+  100% {
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.22);
+
+  }
+
+}
+
+/* ACTIVITY BAR */
+.activity-bar {
+
+  width: 100%;
+
+  overflow: hidden;
+
+  margin-top: 90px;
+
+  border-top:
+  1px solid rgba(255,255,255,0.08);
+
+  border-bottom:
+  1px solid rgba(255,255,255,0.08);
+
+  background:
+  rgba(10,10,20,0.24);
+
+  backdrop-filter: blur(14px);
+
+}
+
+.activity-track {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 90px;
+
+  width: max-content;
+
+  padding: 22px 0;
+
+  animation: scrollActivity 28s linear infinite;
+
+}
+
+.activity-track span {
+
+  white-space: nowrap;
+
+  font-size: 13px;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+  opacity: 0.72;
+
+}
+
+@keyframes scrollActivity {
+
+  from {
+
+    transform: translateX(0);
+
+  }
+
+  to {
+
+    transform: translateX(-50%);
+
+  }
+
+}
+/* FEED SECTION */
+.feed-section {
+
+  padding: 120px 80px;
+
+  position: relative;
+
+}
+
+.feed-title {
+
+  text-align: center;
+
+  margin-bottom: 70px;
+
+}
+
+.feed-title h2 {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 88px;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 15px;
+
+}
+
+.feed-title p {
+
+  opacity: 0.7;
+
+  font-size: 16px;
+
+}
+
+/* GRID */
+.feed-grid {
+
+  display: grid;
+
+  grid-template-columns:
+  repeat(auto-fit, minmax(320px, 1fr));
+
+  gap: 30px;
+
+}
+
+/* CARD */
+.feed-card {
+
+  background:
+  rgba(255,255,255,0.05);
+
+  border:
+  1px solid rgba(255,255,255,0.08);
+
+  border-radius: 30px;
+
+  padding: 30px;
+
+  backdrop-filter: blur(14px);
+
+  transition: 0.4s;
+
+  position: relative;
+
+  overflow: hidden;
+
+}
+
+/* TOP LIGHT */
+.feed-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 4px;
+
+  background:
+  linear-gradient(
+    90deg,
+    var(--accent-pink),
+    var(--accent-orange)
+  );
+
+}
+
+.feed-card:hover {
+
+  transform: translateY(-10px);
+
+  border-color:
+  rgba(255,255,255,0.18);
+
+  box-shadow:
+  0 20px 60px rgba(0,0,0,0.28);
+
+}
+
+/* TOP */
+.feed-top {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  margin-bottom: 25px;
+
+}
+
+.feed-top img {
+
+  width: 68px;
+
+  height: 68px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border:
+  2px solid rgba(255,255,255,0.12);
+
+}
+
+.feed-top h3 {
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 34px;
+
+  letter-spacing: 1px;
+
+}
+
+.feed-top span {
+
+  opacity: 0.65;
+
+  font-size: 14px;
+
+}
+
+/* TEXT */
+.feed-text {
+
+  line-height: 1.9;
+
+  opacity: 0.82;
+
+  margin-bottom: 25px;
+
+}
+
+/* TAGS */
+.feed-tags {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-bottom: 28px;
+
+}
+
+.feed-tags span {
+
+  background:
+  rgba(255,255,255,0.06);
+
+  border:
+  1px solid rgba(255,255,255,0.08);
+
+  padding: 10px 16px;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+
+}
+
+/* BUTTON */
+.feed-btn {
+
+  border: none;
+
+  background:
+  linear-gradient(
+    90deg,
+    var(--accent-pink),
+    var(--accent-orange)
+  );
+
+  color: white;
+
+  padding: 14px 22px;
+
+  border-radius: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+}
+
+.feed-btn:hover {
+
+  transform: scale(1.04);
+
+}
